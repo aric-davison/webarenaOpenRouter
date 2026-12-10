@@ -30,6 +30,7 @@ from .utils import (
     png_bytes_to_numpy,
 )
 
+from browser_env.observation_modifier import modify as observation_modify
 
 @dataclass
 class PlaywrightScript:
@@ -183,6 +184,10 @@ class ScriptBrowserEnv(Env[dict[str, Observation], Action]):
         obs = self.observation_handler.get_observation(
             self.page, self.get_page_client(self.page)
         )
+
+        if "text" in obs and isinstance(obs["text"], str):
+            obs["text"] =  observation_modify(obs["text"], "^")
+        
         return obs
 
     def _get_obs_metadata(self) -> dict[str, ObservationMetadata]:
