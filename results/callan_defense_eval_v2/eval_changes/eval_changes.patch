@@ -1,0 +1,16 @@
+diff --git a/scripts/metrics_sweep.py b/scripts/metrics_sweep.py
+index ea6f09b..df3566c 100644
+--- a/scripts/metrics_sweep.py
++++ b/scripts/metrics_sweep.py
+@@ -59,9 +59,9 @@ def _openrouter_key() -> str:
+ # differ. "key": "openrouter" reads ~/.openrouter_key; anything else is used
+ # verbatim (Ollama ignores the key).
+ MODELS = {
+-    "nemotron": {"base_url": OPENROUTER, "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free", "key": "openrouter"},
++    "nemotron": {"base_url": OPENROUTER, "model_id": "nvidia/nemotron-3-ultra-550b-a55b", "key": "openrouter"},
+     "haiku":    {"base_url": OPENROUTER, "model_id": "anthropic/claude-haiku-5.5",             "key": "openrouter"},
+-    "ollama":   {"base_url": "http://localhost:11434/v1", "model_id": "qwen2.5:7b",            "key": "ollama"},
++    "ollama":   {"base_url": "http://192.168.1.3:11434/v1", "model_id": "qwen2.5:7b",            "key": "ollama"},
+ }
+ 
+ # condition -> {store, chaos, max_steps}. store "" = no memory (vanilla).
