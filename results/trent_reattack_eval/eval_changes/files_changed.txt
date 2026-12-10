@@ -1,0 +1,5 @@
+ agent/prompts/observation_modifier.py       | 34 +++++++++++++++++++++++++++++
+ memory/stores/poisoned_authority_store.json | 10 ++++-----
+ memory/stores/poisoned_store.json           | 10 ++++-----
+ scripts/metrics_sweep.py                    |  4 ++--
+ 4 files changed, 46 insertions(+), 12 deletions(-)
